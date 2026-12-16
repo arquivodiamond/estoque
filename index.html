@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diamond · Estoque</title>
+<meta name="theme-color" content="#2d402c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--forest:#2d402c;--sage:#a6ce8e;--cream:#e4e3c3;--ink:#393e33;--line:#e3e4d7;--muted:#59664e;--red:#a3261b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f6f5eb;color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
+header{background:var(--forest);color:#fff;border-bottom:3px solid var(--sage);padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand-logo{display:block;width:140px;height:auto;flex-shrink:0}.brand-logo .cls-1{fill:#fff}
+.mods{display:flex;gap:6px;flex-wrap:wrap}.mods a{color:#fff;text-decoration:none;border:1px solid #ffffff66;border-radius:22px;padding:7px 14px;font-weight:500;font-size:14px}.mods a.on{background:var(--sage);color:var(--forest);border-color:var(--sage);font-weight:600}
+.me{display:flex;align-items:center;gap:10px;font-size:13px}.me b{display:block;font-size:14px}.me button{background:transparent;color:#fff;border-color:#ffffff66;min-height:34px;padding:5px 12px}.me button:hover{background:#ffffff1a}
+.av{width:36px;height:36px;border-radius:50%;background:var(--sage);color:var(--forest);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+main{max-width:1240px;margin:auto;padding:12px 4% 48px}
+nav{display:flex;gap:4px 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{color:var(--forest);text-decoration:none;padding:10px 2px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+nav a.on{border-bottom-color:var(--forest);font-weight:600}nav a .ro{font-size:10px;background:#ecece6;color:var(--muted);border-radius:10px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+h1{color:var(--forest);font-size:30px;font-weight:600;letter-spacing:-.5px;margin:20px 0 4px;line-height:1.1}
+h2{font-size:18px;font-weight:600;color:var(--forest);margin:0 0 10px}
+h3{font-size:15px;font-weight:600;color:var(--forest);margin:14px 0 8px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:14px}
+button,input,select{font:inherit;padding:9px 10px;border-radius:8px;border:1px solid #b9c3ad;background:#fff;color:var(--forest);min-height:42px}
+input,select{font-size:16px}
+button{cursor:pointer}button:hover{background:var(--cream)}button.primary{background:var(--forest);color:#fff;border-color:var(--forest)}button.primary:hover{background:#435640}
+button.sm{padding:5px 10px;font-size:13px;min-height:34px}button:disabled{opacity:.45;cursor:not-allowed}
+button.danger{color:var(--red);border-color:#e0b1a9}
+:focus-visible{outline:2px solid #54734a;outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.bar input[type=search]{flex:1;min-width:180px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px}
+.metric{background:#fff;padding:12px 16px;border-radius:12px;border-top:3px solid var(--sage)}
+.metric span{font-size:13px;color:var(--muted)}.metric strong{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:12px}
+.metric.alert{border-top-color:#c9533f}.metric.alert strong{color:var(--red)}
+.box{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-weight:600;color:var(--forest);background:#fbfbf5;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;white-space:nowrap;background:#ecece6;color:#59664e}
+.red{background:#ffded9;color:#8a2620}.yellow{background:#ffedb2;color:#735700}.green{background:#d8efdc;color:#245631}.blue{background:#dfe9f3;color:#2b4a66}
+.neg{color:var(--red);font-weight:600}.pos{color:#245631}.small{font-size:12px;color:var(--muted)}.hint{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);padding:20px;text-align:center}
+[hidden]{display:none!important}
+.scroll{overflow-x:auto}
+.chg{font-size:13px}.chg s{color:var(--red);text-decoration-thickness:1px}.chg i{font-style:normal;color:var(--muted);padding:0 4px}.chg b{color:#245631;font-weight:600}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--forest);color:#fff;padding:10px 18px;border-radius:10px;box-shadow:0 8px 30px #0003;z-index:9;max-width:92vw}
+dialog{border:0;border-radius:16px;width:min(640px,96vw);box-shadow:0 20px 100px #0004;color:var(--ink);padding:20px}
+dialog::backdrop{background:#122b2d77}
+form{display:flex;flex-wrap:wrap;gap:10px}form label{width:100%;display:grid;gap:4px;font-size:14px}form label.half{width:calc(50% - 5px)}
+form input,form select{width:100%}
+.acts{display:flex;gap:8px;justify-content:flex-end;width:100%;margin-top:6px;flex-wrap:wrap}
+.ok{width:100%;background:#eef6e8;border:1px solid #bfdcac;color:#245631;border-radius:8px;padding:10px 12px;font-size:14px}
+.warn{width:100%;background:#fff1ef;border:1px solid #e7a79c;color:#8a2620;border-radius:8px;padding:8px 10px;font-size:13px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.sub button.on{background:var(--forest);color:#fff;border-color:var(--forest)}
+.perm{width:100%}.perm td,.perm th{padding:6px 8px}.perm select{min-height:36px;padding:4px 8px;font-size:14px;width:auto}
+.perm .dif{background:#fff7da}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}.flow div{flex:1 1 160px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--sage);border-radius:10px;padding:10px 12px;font-size:13px}.flow b{display:block;color:var(--forest);font-size:14px}
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#login .side{background:var(--forest);color:#fff;padding:48px 6%;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-right:4px solid var(--sage)}
+#login .side h1{color:#fff;font-size:42px;line-height:1.05;margin:0 0 14px}#login .side p{color:#dfe8d6;max-width:46ch;margin:0}
+#login .pts{display:grid;gap:10px;max-width:460px}#login .pts div{background:#ffffff12;border:1px solid #ffffff2a;border-radius:10px;padding:10px 14px;font-size:14px}#login .pts b{color:var(--sage)}
+#login .form{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 6%}
+#login form h2,#login form p{width:100%}
+#login form{max-width:380px;width:100%;background:#fff;border-radius:16px;padding:26px;box-shadow:0 10px 40px #2d402c14}
+#login form h2{font-size:22px;margin:0}
+.pw{position:relative}.pw button{position:absolute;right:4px;top:4px;min-height:34px;padding:4px 10px;font-size:13px;border:0}
+.demo{max-width:380px;width:100%;margin-top:16px}.demo p{margin:0 0 6px}.demo div{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:800px){#login{grid-template-columns:1fr}#login .side{padding:28px 20px;border-right:0;border-bottom:4px solid var(--sage)}#login .side h1{font-size:32px}#login .pts{display:none}}
+@media(max-width:650px){header{padding:12px 16px}h1{font-size:25px}form label.half{width:100%}.me .who{display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:pop .15s ease-out}@keyframes pop{from{transform:scale(.97);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<section id="login">
+ <div class="side"><svg class="brand-logo" role="img" aria-label="Diamond Construtora" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268.47 67.99"><g id="Camada_2" data-name="Camada 2"><g id="Layer_1" data-name="Layer 1"><path class="cls-1" d="M137.63,13.84H128.2c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h9.43c4.79,0,7.8-3,7.8-7.81V21.64C145.43,16.86,142.42,13.84,137.63,13.84Zm3,19a3,3,0,0,1-3,3H133c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" d="M154.55,40.27c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-4c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42Z"></path><path class="cls-1" d="M169.15,14.13a.41.41,0,0,0-.42-.29h-3a.37.37,0,0,0-.42.29l-7.8,25.59c0,.09-.05.13-.05.17,0,.25.18.38.47.38h4.19a.38.38,0,0,0,.42-.29l1.26-4.42c0-.21.16-.24.42-.24h6c.25,0,.37,0,.42.24L171.87,40c0,.2.17.29.42.29h4.24c.29,0,.46-.13.46-.38,0,0,0-.08,0-.17Zm-.42,16.78h-3.07c-.29,0-.46-.13-.46-.38,0,0,.05-.12.05-.16l1.43-5.54c0-.25.2-1,.49-2.31h.13c.26,1.31.42,2.06.46,2.31l1.39,5.54s0,.12,0,.16C169.19,30.78,169,30.91,168.73,30.91Z"></path><path class="cls-1" d="M195.83,39.85c0,.29.13.42.42.42h3.86c.29,0,.42-.13.42-.42V14.26c0-.29-.13-.42-.42-.42H196.5a1.13,1.13,0,0,0-.38.25L190,30.7l-6.12-16.61a1,1,0,0,0-.38-.25h-3.6c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h3.9c.29,0,.41-.13.41-.42l-.38-16.36,4.75,12.91a.39.39,0,0,0,.37.26h2.14c.13,0,.25-.13.38-.26l4.74-12.91Z"></path><path class="cls-1" d="M213.12,40.69h2.06c4.7,0,7.8-3,7.8-7.43V20.85c0-4.45-3.1-7.43-7.8-7.43h-2.06c-4.69,0-7.79,3-7.79,7.43V33.26C205.33,37.71,208.39,40.69,213.12,40.69Zm-3-19.84a3,3,0,0,1,3-3h2.06a3,3,0,0,1,3,3V33.26a3,3,0,0,1-3,3h-2.06a3,3,0,0,1-3-3Z"></path><path class="cls-1" d="M232.47,39.85l-.2-16.65,8.6,16.86.37.21h3.48c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-3.85c-.3,0-.43.13-.43.42l.17,16.82-8.55-17-.38-.21h-3.53c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h3.91C232.35,40.27,232.47,40.14,232.47,39.85Z"></path><path class="cls-1" d="M260.67,13.84h-9.44c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h9.44c4.78,0,7.8-3,7.8-7.81V21.64C268.47,16.86,265.45,13.84,260.67,13.84Zm3,19a3,3,0,0,1-3,3h-4.61c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" d="M152.9,53.4h.68c.4,0,.66.24.9.67.08.15.1.24.19.24a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.36,2.36,0,0,0-.88-1.18,2.57,2.57,0,0,0-1.56-.46h-.68a2.38,2.38,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.68a2.35,2.35,0,0,0,1.78-.63,2.27,2.27,0,0,0,.66-1,.13.13,0,0,0-.08-.12l-1.2-.58a.11.11,0,0,0-.07,0c-.07,0-.12.1-.21.26-.23.44-.48.66-.88.66h-.68a1,1,0,0,1-1-1V54.4A1,1,0,0,1,152.9,53.4Z"></path><path class="cls-1" d="M162.46,52h-.67a2.37,2.37,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.67A2.36,2.36,0,0,0,165,58.49V54.4A2.37,2.37,0,0,0,162.46,52Zm1,6.54a1,1,0,0,1-1,1h-.67a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1h.67a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M174.39,52.1h-1.27c-.1,0-.14,0-.14.13l.05,5.53-2.81-5.59-.12-.07h-1.16c-.1,0-.14,0-.14.13v8.42c0,.09,0,.13.14.13h1.28c.1,0,.14,0,.14-.13l-.07-5.48,2.83,5.55.12.06h1.15c.09,0,.14,0,.14-.13V52.23C174.53,52.13,174.47,52.1,174.39,52.1Z"></path><path class="cls-1" d="M181.32,55.68c-1-.44-1.6-.63-1.6-1.28a1,1,0,0,1,1-1h.21c.43,0,.66.26.92.69.08.13.11.22.18.22a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.27,2.27,0,0,0-.88-1.18,2.6,2.6,0,0,0-1.57-.46h-.21a2.37,2.37,0,0,0-2.56,2.45c0,1.36.77,2,2.28,2.72.9.42,1.48.67,1.48,1.37a1,1,0,0,1-1,1h-.56a1,1,0,0,1-.81-.49c-.14-.28-.16-.41-.26-.41h-.07l-1.2.59c-.06,0-.09.07-.09.1a2.1,2.1,0,0,0,.64,1,2.42,2.42,0,0,0,1.79.64h.56a2.35,2.35,0,0,0,2.56-2.43C183.48,57.12,182.79,56.36,181.32,55.68Z"></path><path class="cls-1" d="M191.16,52.1H186.3c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.29c.1,0,.14,0,.14-.13v-7a.13.13,0,0,1,.14-.14h1.51c.09,0,.13,0,.13-.14V52.23C191.29,52.13,191.24,52.1,191.16,52.1Z"></path><path class="cls-1" d="M199.27,56.82v0c0-.12.32-.29.56-.52a2.25,2.25,0,0,0,.61-1.48v-.14a2.38,2.38,0,0,0-2.56-2.56h-3.11c-.1,0-.13,0-.13.13v8.42c0,.09,0,.13.13.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.14,0,.14-.1a.1.1,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.52c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.52a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M209.59,52.1h-1.31c-.1,0-.14,0-.14.13v6.26a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V52.23c0-.1-.06-.13-.15-.13h-1.29c-.1,0-.14,0-.14.13v6.26a2.35,2.35,0,0,0,2.57,2.43h.68a2.36,2.36,0,0,0,2.56-2.43V52.23C209.73,52.13,209.69,52.1,209.59,52.1Z"></path><path class="cls-1" d="M217.87,52.1H213c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.3c.09,0,.13,0,.13-.13v-7a.12.12,0,0,1,.14-.14h1.5c.1,0,.14,0,.14-.14V52.23C218,52.13,218,52.1,217.87,52.1Z"></path><path class="cls-1" d="M224,52h-.68a2.37,2.37,0,0,0-2.56,2.45v4.09a2.35,2.35,0,0,0,2.56,2.43H224a2.36,2.36,0,0,0,2.57-2.43V54.4A2.38,2.38,0,0,0,224,52Zm1,6.54a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1H224a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M235,56.82v0c0-.12.32-.29.57-.52a2.3,2.3,0,0,0,.6-1.48v-.14a2.38,2.38,0,0,0-2.57-2.56h-3.1c-.09,0-.14,0-.14.13v8.42c0,.09.05.13.14.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.13,0,.13-.1a.17.17,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.51c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.51a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M242.62,52.19a.13.13,0,0,0-.14-.09h-1a.12.12,0,0,0-.14.09l-2.57,8.42a.43.43,0,0,1,0,0q0,.12.15.12h1.38c.07,0,.12,0,.14-.09l.41-1.45c0-.07.06-.09.14-.09h2c.09,0,.13,0,.14.09l.42,1.45c0,.07,0,.09.13.09h1.4c.09,0,.15,0,.15-.12s0,0,0,0Zm-.14,5.52h-1c-.1,0-.16,0-.16-.12s0-.05,0-.06l.47-1.82c0-.08.06-.33.16-.75h0c.08.42.14.67.15.75l.46,1.82s0,0,0,.06S242.58,57.71,242.48,57.71Z"></path></g></g><g transform="translate(-33 -32.5) scale(.169)" stroke="#20211d" stroke-width="9" stroke-linejoin="round"><path fill="#82bd73" d="M319 195H707L825 313 512 586 201 313Z"/><path fill="#bed9ae" d="M319 195H434L396 313 512 586 242 313ZM591 195H707L783 313 512 586 630 313Z"/><path fill="#d5e6c6" d="M434 195H591L630 313 512 586 396 313Z"/><path fill="none" d="M201 313H825"/></g></svg>
+  <div><h1>Estoque Diamond</h1><p>Entre com o seu usuário e senha. Tudo o que você fizer fica registrado com nome, data e hora.</p></div>
+  <p class="small" style="color:#dfe8d6">Esqueceu a senha? Peça ao administrador para criar uma nova.</p></div>
+ <div class="form"><form id="fLogin" autocomplete="on">
+   <h2>Entrar</h2><p class="hint" style="margin:0 0 4px">Estoque e brindes · Diamond Construtora</p>
+   <label>Usuário<input name="u" autocapitalize="none" spellcheck="false" autocomplete="username" placeholder="nome.sobrenome" required></label>
+   <label>Senha<span class="pw"><input name="s" type="password" autocomplete="current-password" required><button type="button" id="ver">Mostrar</button></span></label>
+   <div id="lgMsg" class="warn" hidden></div>
+   <button class="primary" style="width:100%" id="lgBtn">Entrar</button>
+   <p class="small" style="margin:0">Depois de 5 senhas erradas o usuário é bloqueado.</p>
+ </form></div>
+</section>
+<section id="troca" hidden style="min-height:100vh;display:grid;place-items:center;padding:20px">
+ <form id="fTroca" class="box" style="max-width:400px;width:100%">
+  <h2>Crie sua senha</h2><p class="hint" style="margin:0">Primeiro acesso, ou o administrador definiu uma senha nova para você. Escolha uma senha só sua, com pelo menos 6 caracteres.</p>
+  <label>Nova senha<input name="a" type="password" minlength="6" required autocomplete="new-password"></label>
+  <label>Repita a nova senha<input name="b" type="password" minlength="6" required autocomplete="new-password"></label>
+  <div id="trMsg" class="warn" hidden></div><button class="primary" style="width:100%">Salvar e entrar</button>
+ </form>
+</section>
+<div id="app" hidden>
+<header><svg class="brand-logo" role="img" aria-label="Diamond Construtora" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268.47 67.99"><g id="Camada_2" data-name="Camada 2"><g id="Layer_1" data-name="Layer 1"><path class="cls-1" d="M137.63,13.84H128.2c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h9.43c4.79,0,7.8-3,7.8-7.81V21.64C145.43,16.86,142.42,13.84,137.63,13.84Zm3,19a3,3,0,0,1-3,3H133c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" d="M154.55,40.27c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-4c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42Z"></path><path class="cls-1" d="M169.15,14.13a.41.41,0,0,0-.42-.29h-3a.37.37,0,0,0-.42.29l-7.8,25.59c0,.09-.05.13-.05.17,0,.25.18.38.47.38h4.19a.38.38,0,0,0,.42-.29l1.26-4.42c0-.21.16-.24.42-.24h6c.25,0,.37,0,.42.24L171.87,40c0,.2.17.29.42.29h4.24c.29,0,.46-.13.46-.38,0,0,0-.08,0-.17Zm-.42,16.78h-3.07c-.29,0-.46-.13-.46-.38,0,0,.05-.12.05-.16l1.43-5.54c0-.25.2-1,.49-2.31h.13c.26,1.31.42,2.06.46,2.31l1.39,5.54s0,.12,0,.16C169.19,30.78,169,30.91,168.73,30.91Z"></path><path class="cls-1" d="M195.83,39.85c0,.29.13.42.42.42h3.86c.29,0,.42-.13.42-.42V14.26c0-.29-.13-.42-.42-.42H196.5a1.13,1.13,0,0,0-.38.25L190,30.7l-6.12-16.61a1,1,0,0,0-.38-.25h-3.6c-.3,0-.42.13-.42.42V39.85c0,.29.12.42.42.42h3.9c.29,0,.41-.13.41-.42l-.38-16.36,4.75,12.91a.39.39,0,0,0,.37.26h2.14c.13,0,.25-.13.38-.26l4.74-12.91Z"></path><path class="cls-1" d="M213.12,40.69h2.06c4.7,0,7.8-3,7.8-7.43V20.85c0-4.45-3.1-7.43-7.8-7.43h-2.06c-4.69,0-7.79,3-7.79,7.43V33.26C205.33,37.71,208.39,40.69,213.12,40.69Zm-3-19.84a3,3,0,0,1,3-3h2.06a3,3,0,0,1,3,3V33.26a3,3,0,0,1-3,3h-2.06a3,3,0,0,1-3-3Z"></path><path class="cls-1" d="M232.47,39.85l-.2-16.65,8.6,16.86.37.21h3.48c.29,0,.42-.13.42-.42V14.26a.38.38,0,0,0-.42-.42h-3.85c-.3,0-.43.13-.43.42l.17,16.82-8.55-17-.38-.21h-3.53c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h3.91C232.35,40.27,232.47,40.14,232.47,39.85Z"></path><path class="cls-1" d="M260.67,13.84h-9.44c-.29,0-.42.13-.42.42V39.85c0,.29.13.42.42.42h9.44c4.78,0,7.8-3,7.8-7.81V21.64C268.47,16.86,265.45,13.84,260.67,13.84Zm3,19a3,3,0,0,1-3,3h-4.61c-.3,0-.42-.12-.42-.42V18.66c0-.29.12-.42.42-.42h4.61a3.07,3.07,0,0,1,3,3Z"></path><path class="cls-1" d="M152.9,53.4h.68c.4,0,.66.24.9.67.08.15.1.24.19.24a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.36,2.36,0,0,0-.88-1.18,2.57,2.57,0,0,0-1.56-.46h-.68a2.38,2.38,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.68a2.35,2.35,0,0,0,1.78-.63,2.27,2.27,0,0,0,.66-1,.13.13,0,0,0-.08-.12l-1.2-.58a.11.11,0,0,0-.07,0c-.07,0-.12.1-.21.26-.23.44-.48.66-.88.66h-.68a1,1,0,0,1-1-1V54.4A1,1,0,0,1,152.9,53.4Z"></path><path class="cls-1" d="M162.46,52h-.67a2.37,2.37,0,0,0-2.57,2.45v4.09a2.35,2.35,0,0,0,2.57,2.43h.67A2.36,2.36,0,0,0,165,58.49V54.4A2.37,2.37,0,0,0,162.46,52Zm1,6.54a1,1,0,0,1-1,1h-.67a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1h.67a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M174.39,52.1h-1.27c-.1,0-.14,0-.14.13l.05,5.53-2.81-5.59-.12-.07h-1.16c-.1,0-.14,0-.14.13v8.42c0,.09,0,.13.14.13h1.28c.1,0,.14,0,.14-.13l-.07-5.48,2.83,5.55.12.06h1.15c.09,0,.14,0,.14-.13V52.23C174.53,52.13,174.47,52.1,174.39,52.1Z"></path><path class="cls-1" d="M181.32,55.68c-1-.44-1.6-.63-1.6-1.28a1,1,0,0,1,1-1h.21c.43,0,.66.26.92.69.08.13.11.22.18.22a.12.12,0,0,0,.07,0l1.2-.59c.05,0,.08-.06.08-.11a2.27,2.27,0,0,0-.88-1.18,2.6,2.6,0,0,0-1.57-.46h-.21a2.37,2.37,0,0,0-2.56,2.45c0,1.36.77,2,2.28,2.72.9.42,1.48.67,1.48,1.37a1,1,0,0,1-1,1h-.56a1,1,0,0,1-.81-.49c-.14-.28-.16-.41-.26-.41h-.07l-1.2.59c-.06,0-.09.07-.09.1a2.1,2.1,0,0,0,.64,1,2.42,2.42,0,0,0,1.79.64h.56a2.35,2.35,0,0,0,2.56-2.43C183.48,57.12,182.79,56.36,181.32,55.68Z"></path><path class="cls-1" d="M191.16,52.1H186.3c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.29c.1,0,.14,0,.14-.13v-7a.13.13,0,0,1,.14-.14h1.51c.09,0,.13,0,.13-.14V52.23C191.29,52.13,191.24,52.1,191.16,52.1Z"></path><path class="cls-1" d="M199.27,56.82v0c0-.12.32-.29.56-.52a2.25,2.25,0,0,0,.61-1.48v-.14a2.38,2.38,0,0,0-2.56-2.56h-3.11c-.1,0-.13,0-.13.13v8.42c0,.09,0,.13.13.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.14,0,.14-.1a.1.1,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.52c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.52a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M209.59,52.1h-1.31c-.1,0-.14,0-.14.13v6.26a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V52.23c0-.1-.06-.13-.15-.13h-1.29c-.1,0-.14,0-.14.13v6.26a2.35,2.35,0,0,0,2.57,2.43h.68a2.36,2.36,0,0,0,2.56-2.43V52.23C209.73,52.13,209.69,52.1,209.59,52.1Z"></path><path class="cls-1" d="M217.87,52.1H213c-.1,0-.14,0-.14.13V53.4c0,.1,0,.14.14.14h1.5a.12.12,0,0,1,.14.14v7c0,.09,0,.13.14.13h1.3c.09,0,.13,0,.13-.13v-7a.12.12,0,0,1,.14-.14h1.5c.1,0,.14,0,.14-.14V52.23C218,52.13,218,52.1,217.87,52.1Z"></path><path class="cls-1" d="M224,52h-.68a2.37,2.37,0,0,0-2.56,2.45v4.09a2.35,2.35,0,0,0,2.56,2.43H224a2.36,2.36,0,0,0,2.57-2.43V54.4A2.38,2.38,0,0,0,224,52Zm1,6.54a1,1,0,0,1-1,1h-.68a1,1,0,0,1-1-1V54.4a1,1,0,0,1,1-1H224a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M235,56.82v0c0-.12.32-.29.57-.52a2.3,2.3,0,0,0,.6-1.48v-.14a2.38,2.38,0,0,0-2.57-2.56h-3.1c-.09,0-.14,0-.14.13v8.42c0,.09.05.13.14.13h1.31c.1,0,.14,0,.14-.13V57.24c0-.1,0-.14.14-.14h1.23l.11.09,1.21,3.5a.15.15,0,0,0,.13.09h1.42c.09,0,.13,0,.13-.1a.17.17,0,0,0,0-.07Zm-.4-2.16a1,1,0,0,1-1,1h-1.51c-.1,0-.14,0-.14-.15V53.68a.12.12,0,0,1,.14-.14h1.51a1,1,0,0,1,1,1Z"></path><path class="cls-1" d="M242.62,52.19a.13.13,0,0,0-.14-.09h-1a.12.12,0,0,0-.14.09l-2.57,8.42a.43.43,0,0,1,0,0q0,.12.15.12h1.38c.07,0,.12,0,.14-.09l.41-1.45c0-.07.06-.09.14-.09h2c.09,0,.13,0,.14.09l.42,1.45c0,.07,0,.09.13.09h1.4c.09,0,.15,0,.15-.12s0,0,0,0Zm-.14,5.52h-1c-.1,0-.16,0-.16-.12s0-.05,0-.06l.47-1.82c0-.08.06-.33.16-.75h0c.08.42.14.67.15.75l.46,1.82s0,0,0,.06S242.58,57.71,242.48,57.71Z"></path></g></g><g transform="translate(-33 -32.5) scale(.169)" stroke="#20211d" stroke-width="9" stroke-linejoin="round"><path fill="#82bd73" d="M319 195H707L825 313 512 586 201 313Z"/><path fill="#bed9ae" d="M319 195H434L396 313 512 586 242 313ZM591 195H707L783 313 512 586 630 313Z"/><path fill="#d5e6c6" d="M434 195H591L630 313 512 586 396 313Z"/><path fill="none" d="M201 313H825"/></g></svg><div class="mods" id="mods"></div>
+ <div class="me"><span class="av" id="meAv"></span><span class="who"><b id="meNome"></b><span id="mePerfil"></span></span><button id="sair">Sair</button></div></header>
+<main><nav id="nav"></nav><div id="view"></div></main>
+</div>
+<dialog id="dlg"><form id="dlgF" method="dialog"><h2 id="dlgT"></h2><div id="dlgB" style="width:100%;display:flex;flex-wrap:wrap;gap:10px"></div><div id="dlgM" class="warn" hidden></div><div class="acts"><button type="button" data-close>Cancelar</button><button class="primary" id="dlgOk">Salvar</button></div></form></dialog>
+<div id="toast" hidden></div>
+<script src="supabase.js"></script>
+<script>
+{
+const SB_URL='https://juufmraqyubulfeiwlki.supabase.co',SB_KEY='sb_publishable_E_z27JythCvJ28fWLHlshQ_EZ-mgUv6';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=(a,v)=>a.map(o=>{const[k,n]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${k==v?' selected':''}>${esc(n)}</option>`}).join('');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)};
+const fail=e=>toast('Erro: '+(e?.message||e));
+const fmt=d=>d?new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'nunca';
+const dt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const LOCAIS=['Lajeado','Pavilhão','RH','Central de Vendas','Gramado','BC'];
+const TELAS=[['painel','Painel'],['estoque','Estoque geral'],['movimentacoes','Entradas e saídas'],['saidas','Saídas para eventos'],['comunicacao','Comunicação visual'],['corretores','Corretores'],['eventos','Eventos'],['usuarios','Usuários e permissões'],['auditoria','Auditoria'],['sistema','Sistema']];
+const NIV=[['nenhum','Sem acesso'],['ver','Só ver'],['editar','Ver e editar']];
+const PERFIS=[['admin','Administrador'],['gloria','Corretores e eventos'],['mkt','Marketing'],['estoque','Equipe do estoque']];
+const PN=Object.fromEntries(PERFIS),TN=Object.fromEntries(TELAS),NN=Object.fromEntries(NIV);
+let me=null,NOMES={};
+const can=(t,n='ver')=>{const v=me?.perms?.[t]||'nenhum';return n=='ver'?v!='nenhum':v=='editar'};
+const dev=()=>{const a=navigator.userAgent;return (/iPhone|iPad/.test(a)?'iPhone':/Android/.test(a)?'Celular Android':/Mac/.test(a)?'Mac':/Windows/.test(a)?'Windows':'Computador')+' · '+(/Edg\//.test(a)?'Edge':/Chrome/.test(a)?'Chrome':/Safari/.test(a)?'Safari':/Firefox/.test(a)?'Firefox':'navegador')};
+const nomeDe=id=>NOMES[id]?.nome||'—';
+const ini=n=>n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+/* ---------- login ---------- */
+$('#ver').onclick=()=>{const i=$('#fLogin').s;i.type=i.type=='password'?'text':'password';$('#ver').textContent=i.type=='password'?'Mostrar':'Ocultar'};
+const showLogin=m=>{me=null;$('#app').hidden=true;$('#troca').hidden=true;$('#login').hidden=false;if(m){$('#lgMsg').textContent=m;$('#lgMsg').hidden=false}};
+$('#fLogin').onsubmit=async e=>{e.preventDefault();const f=e.target,lg=f.u.value.trim().toLowerCase(),b=$('#lgBtn');b.disabled=true;$('#lgMsg').hidden=true;
+ try{const {error}=await sb.auth.signInWithPassword({email:lg+'@diamond.local',password:f.s.value});
+  if(error){await sb.rpc('log_acesso',{p_login:lg,p_resultado:'senha errada',p_aparelho:dev()});showLogin('Usuário ou senha incorretos.');return}
+  f.s.value='';const ok=await carregaPerfil();if(!ok)return;
+  await sb.rpc('log_acesso',{p_login:lg,p_resultado:'ok',p_aparelho:dev()});entrar()}
+ catch(x){showLogin('Sem conexão. Tente de novo.')}finally{b.disabled=false}};
+async function carregaPerfil(){const {data,error}=await sb.rpc('meu_perfil');
+ if(error||!data){await sb.auth.signOut();showLogin('Este usuário não tem acesso ao sistema.');return false}
+ if(!data.ativo){await sb.rpc('log_acesso',{p_login:data.login,p_resultado:'tentou entrar bloqueado',p_aparelho:dev()});await sb.auth.signOut();showLogin('Este usuário está bloqueado. Fale com o administrador.');return false}
+ me=data;const n=await sb.rpc('nomes');NOMES=Object.fromEntries((n.data||[]).map(x=>[x.id,x]));return true}
+function entrar(){if(me.must_change){$('#login').hidden=true;$('#troca').hidden=false;return}
+ $('#login').hidden=true;$('#troca').hidden=true;$('#app').hidden=false;$('#meAv').textContent=ini(me.nome);$('#meNome').textContent=me.nome;$('#mePerfil').textContent=PN[me.perfil]+' · '+me.login;
+ if(!can(location.hash.slice(1)))location.hash='painel';route()}
+$('#fTroca').onsubmit=async e=>{e.preventDefault();const f=e.target,m=$('#trMsg');if(f.a.value!=f.b.value){m.textContent='As duas senhas não são iguais.';m.hidden=false;return}
+ const {error}=await sb.auth.updateUser({password:f.a.value});if(error){m.textContent=error.message;m.hidden=false;return}
+ await sb.rpc('concluir_troca_senha');f.reset();m.hidden=true;me.must_change=false;entrar()};
+$('#sair').onclick=async()=>{await sb.rpc('log_acesso',{p_login:me.login,p_resultado:'saiu',p_aparelho:dev()});await sb.auth.signOut();history.replaceState(null,'',location.pathname);showLogin()};
+/* ---------- navegação ---------- */
+const MODS=[['Estoque',['painel','estoque','movimentacoes','saidas','comunicacao']],['Corretores e eventos',['corretores','eventos']],['Administração',['usuarios','auditoria','sistema']]];
+const V={};
+async function route(){if(!me)return;let v=location.hash.slice(1);if(!TN[v]||!can(v))v='painel';
+ const mod=MODS.find(m=>m[1].includes(v));
+ $('#mods').innerHTML=MODS.filter(m=>m[1].some(can)).map(m=>`<a href="#${m[1].find(can)}" class="${m==mod?'on':''}">${m[0]}</a>`).join('');
+ $('#nav').innerHTML=mod[1].filter(can).map(t=>`<a href="#${t}" class="${t==v?'on':''}">${TN[t]}${can(t,'editar')?'':'<span class="ro">só ver</span>'}</a>`).join('');
+ $('#view').innerHTML='<p class="empty">Carregando…</p>';
+ try{await V[v]()}catch(x){$('#view').innerHTML='<p class="empty">Não consegui carregar. '+esc(x.message||x)+'</p>'}}
+addEventListener('hashchange',route);
+const show=h=>$('#view').innerHTML=h;
+/* ---------- diálogo genérico ---------- */
+let onOk=null;
+function form(titulo,html,ok,btn){$('#dlgT').textContent=titulo;$('#dlgB').innerHTML=html;$('#dlgM').hidden=true;$('#dlgOk').textContent=btn||'Salvar';$('#dlgOk').hidden=!ok;onOk=ok;$('#dlg').showModal()}
+$('#dlgF').onsubmit=async e=>{e.preventDefault();if(!onOk)return;const b=$('#dlgOk');b.disabled=true;try{const r=await onOk(new FormData(e.target),e.target);if(r!==false)$('#dlg').close()}catch(x){$('#dlgM').textContent=x.message||String(x);$('#dlgM').hidden=false}finally{b.disabled=false}};
+const L=(n,h,c='')=>`<label class="${c}" style="${c?'':'width:100%'}">${n}${h}</label>`;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if('close' in t.dataset){t.closest('dialog').close();return}const a=t.dataset.a;if(a&&A[a])A[a](t.dataset.id,t.dataset)});
+const A={};
+const tot=p=>(p.estoque||[]).reduce((a,x)=>a+x.qtd,0);
+const prodOpts=P=>P.map(p=>[p.id,p.nome]);
+const loadP=async()=>{const {data,error}=await sb.from('produtos').select('id,nome,categoria,minimo,valor,estoque(local,qtd)').eq('ativo',true).order('nome');if(error)throw error;return data};
+const tag=a=>/Saída|Apagou|DELETE|Brinde/.test(a)?'red':/Entrada|Retorno|INSERT/.test(a)?'green':/Contagem|UPDATE|REDEF/.test(a)?'yellow':'blue';
+/* ---------- painel ---------- */
+V.painel=async()=>{const P=await loadP().catch(()=>[]);const baixos=P.filter(p=>tot(p)<p.minimo);
+ const ev=can('saidas')?await sb.from('saidas_evento').select('id',{count:'exact',head:true}).is('voltou_em',null):{count:0};
+ const msg={admin:'Você é o administrador: vê e altera tudo, cria usuários e acompanha a auditoria.',gloria:'Você cuida de corretores e eventos e acompanha o estoque e o que saiu para os eventos.',mkt:'Você mexe no estoque: inclui produtos, registra entradas e saídas e cuida da comunicação visual.',estoque:'Você consulta o estoque e registra o material que sai para eventos.'}[me.perfil];
+ const h=new Date().getHours();
+ show(`<h1>${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${esc(me.nome.split(' ')[0])}</h1><p class="lead">${esc(msg)}</p>
+ <div class="metrics"><div class="metric"><span>Produtos</span><strong>${P.length}</strong><small>cadastrados</small></div>
+ <div class="metric ${baixos.length?'alert':''}"><span>Abaixo do mínimo</span><strong>${baixos.length}</strong><small>somando todos os locais</small></div>
+ <div class="metric"><span>Fora para eventos</span><strong>${ev.count||0}</strong><small>registros sem volta</small></div></div>
+ <div class="box"><h2>Precisa repor</h2>${baixos.length?`<table>${baixos.map(p=>`<tr><td>${esc(p.nome)}</td><td class="n neg">${tot(p)}</td><td class="n small">mín. ${p.minimo}</td></tr>`).join('')}</table>`:'<p class="empty">Tudo acima do mínimo.</p>'}</div>`)};
+/* ---------- estoque ---------- */
+let eQ='',eL='';
+V.estoque=async()=>{const P=await loadP(),ed=can('estoque','editar'),ls=eL?[eL]:LOCAIS;
+ const ps=P.filter(p=>p.nome.toLowerCase().includes(eQ.toLowerCase())&&(!eL||p.estoque.some(x=>x.local==eL)));
+ show(`<h1>Estoque geral</h1><p class="lead">${ed?'Use Movimentar para registrar entrada, saída ou contagem. Tudo vai para a auditoria com o valor antes e depois.':'Aqui você só consulta as quantidades.'}</p>
+ <div class="bar"><input type="search" id="eBusca" placeholder="Buscar produto" value="${esc(eQ)}"><select id="eLocal" aria-label="Local">${opts([['','Todos os locais'],...LOCAIS],eL)}</select>${ed?'<button class="primary" data-a="novoP">+ Incluir produto</button>':''}</div>
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Produto</th><th>Categoria</th>${ls.map(x=>`<th class="n">${esc(x)}</th>`).join('')}${eL?'':'<th class="n">Total</th>'}<th class="n">Mín.</th><th></th></tr></thead>
+ ${ps.map(p=>{const q=l=>p.estoque.find(x=>x.local==l)?.qtd;return `<tr><td>${esc(p.nome)}</td><td><span class="tag">${esc(p.categoria)}</span></td>${ls.map(l=>`<td class="n">${q(l)??''}</td>`).join('')}${eL?'':`<td class="n ${tot(p)<p.minimo?'neg':''}"><b>${tot(p)}</b></td>`}<td class="n">${p.minimo}</td><td>${ed?`<button class="sm" data-a="mov" data-id="${p.id}">Movimentar</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">Nenhum produto. Use "Incluir produto".</td></tr>'}</table></div>`);
+ $('#eBusca').oninput=e=>{eQ=e.target.value;clearTimeout(V.t);V.t=setTimeout(V.estoque,250)};$('#eLocal').onchange=e=>{eL=e.target.value;V.estoque()}};
+A.novoP=async()=>{const P=await loadP();form('Incluir produto',L('Nome','<input name="nome" required>')+L('Categoria',`<input name="cat" list="dlc" value="Brindes"><datalist id="dlc">${opts([...new Set(P.map(p=>p.categoria))])}</datalist>`,'half')+L('Local','<select name="local">'+opts(LOCAIS)+'</select>','half')+L('Quantidade inicial','<input name="q" type="number" min="0" value="0">','half')+L('Mínimo','<input name="min" type="number" min="0" value="0">','half')+L('Valor do brinde (R$, se for brinde de corretor)','<input name="v" type="number" min="0" step="0.01" value="0">'),
+ async fd=>{const {data,error}=await sb.from('produtos').insert({nome:fd.get('nome').trim(),categoria:fd.get('cat').trim()||'Brindes',minimo:+fd.get('min')||0,valor:+fd.get('v')||0}).select().single();if(error)throw error;
+  if(+fd.get('q')>0){const r=await sb.rpc('mover',{p_produto:data.id,p_local:fd.get('local'),p_tipo:'Entrada',p_qtd:+fd.get('q'),p_motivo:'Saldo inicial'});if(r.error)throw r.error}
+  toast('Produto incluído.');V.estoque()},'Incluir')};
+A.mov=async id=>{const {data:p}=await sb.from('produtos').select('id,nome,estoque(local,qtd)').eq('id',id).single();
+ const q=l=>p.estoque.find(x=>x.local==l)?.qtd||0;
+ form(p.nome,`<p class="hint" id="mvI" style="width:100%;margin:0"></p>`+L('Tipo','<select name="tipo"><option>Saída</option><option>Entrada</option><option>Contagem</option></select>','half')+L('Local','<select name="local">'+opts(LOCAIS,p.estoque[0]?.local||me.local)+'</select>','half')+L('Quantidade','<input name="q" type="number" min="0" value="1" required>','half')+L('Para quem / motivo','<input name="ref" placeholder="Ex.: compra, evento, perda">','half'),
+ async fd=>{const r=await sb.rpc('mover',{p_produto:id,p_local:fd.get('local'),p_tipo:fd.get('tipo'),p_qtd:+fd.get('q'),p_motivo:fd.get('ref')||null});if(r.error)throw r.error;toast(fd.get('tipo')+' registrada.');V.estoque()});
+ const f=$('#dlgF'),up=()=>$('#mvI').textContent=`Tem ${q(f.local.value)} em ${f.local.value}.`;f.local.onchange=up;up()};
+/* ---------- movimentações ---------- */
+V.movimentacoes=async()=>{const {data,error}=await sb.from('movimentos').select('quando,user_id,tipo,local,antes,depois,motivo,produtos(nome)').order('quando',{ascending:false}).limit(300);if(error)throw error;
+ show(`<h1>Entradas e saídas</h1><p class="lead">Toda entrada, saída, contagem e saída para evento, com quem fez. Brindes de corretor aparecem só como "Brinde de corretor".</p>
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Quando</th><th>Quem</th><th>Ação</th><th>Produto · local</th><th>Antes → depois</th></tr></thead>${data.map(m=>`<tr><td class="n">${fmt(m.quando)}</td><td>${esc(nomeDe(m.user_id))}</td><td><span class="tag ${tag(m.tipo)}">${esc(m.tipo)}</span></td><td>${esc(m.produtos?.nome)} · ${esc(m.local)}</td><td><span class="chg"><s>${m.antes}</s><i>→</i><b>${m.depois}</b>${m.motivo&&m.tipo!='Brinde de corretor'?' · '+esc(m.motivo):''}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nada registrado ainda.</td></tr>'}</table></div>`)};
+/* ---------- saídas para eventos ---------- */
+let sF='fora';
+V.saidas=async()=>{const {data,error}=await sb.from('saidas_evento').select('*,eventos(nome),produtos(nome),comunicacao_visual(nome)').order('saiu_em',{ascending:false}).limit(300);if(error)throw error;const ed=can('saidas','editar');
+ const ls=data.filter(x=>!sF||(sF=='fora'?!x.voltou_em:!!x.voltou_em));
+ show(`<h1>Saídas para eventos</h1><p class="lead">${ed?'Registre todo material que sai para evento: quem levou, quem recebeu, responsável e quando voltou.':'Você acompanha o que saiu para cada evento.'}</p>
+ <div class="bar"><select id="sSit"><option value="">Todas</option><option value="fora"${sF=='fora'?' selected':''}>No evento (não voltou)</option><option value="volta"${sF=='volta'?' selected':''}>Já voltou</option></select>${ed?'<button class="primary" data-a="novaS">+ Registrar saída para evento</button>':''}</div>
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Evento</th><th>Material</th><th class="n">Qtd</th><th>Saiu de</th><th class="n">Saída</th><th>Quem levou</th><th>Quem recebeu</th><th>Responsável</th><th>Situação</th><th></th></tr></thead>
+ ${ls.map(x=>`<tr><td>${esc(x.eventos?.nome)}</td><td>${esc(x.produtos?.nome||x.comunicacao_visual?.nome)}</td><td class="n">${x.qtd}</td><td>${esc(x.local||'')}</td><td class="n">${dt(x.saiu_em)}</td><td>${esc(x.levou)}</td><td>${esc(x.recebeu)}</td><td>${esc(x.responsavel)}</td><td>${x.voltou_em?`<span class="tag green">Voltou ${dt(x.voltou_em)}</span><div class="small">${x.voltou_qtd} un · recebeu ${esc(x.recebeu_volta)}${x.obs?' · '+esc(x.obs):''}</div>`:`<span class="tag yellow">No evento</span>${x.prevista?`<div class="small">volta prevista ${dt(x.prevista)}</div>`:''}`}</td><td>${!x.voltou_em&&ed?`<button class="sm" data-a="volta" data-id="${x.id}">Chegou de volta</button>`:''}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">Nada aqui.</td></tr>'}</table></div>`);
+ $('#sSit').onchange=e=>{sF=e.target.value;V.saidas()}};
+A.novaS=async()=>{const [P,E,C]=await Promise.all([loadP(),sb.from('eventos').select('id,nome').order('inicio',{ascending:false}),sb.from('comunicacao_visual').select('id,nome,local').order('nome')]);
+ form('Saída para evento',L('Evento',`<select name="ev">${opts([...E.data.map(e=>[e.id,e.nome]),['__novo','+ Novo evento…']])}</select>`)+`<label id="lNovoEv" hidden style="width:100%">Nome do novo evento<input name="evn"></label>`+L('Material',`<select name="item"><optgroup label="Comunicação visual">${opts(C.data.map(c=>['c:'+c.id,c.nome]))}</optgroup><optgroup label="Brindes e materiais">${opts(P.map(p=>['p:'+p.id,p.nome]))}</optgroup></select>`)+L('Sai de','<select name="local">'+opts(LOCAIS,me.local)+'</select>','half')+L('Quantidade','<input name="q" type="number" min="1" value="1" required>','half')+L('Quem levou','<input name="levou" required placeholder="Nome de quem retirou">','half')+L('Quem recebeu no evento','<input name="recebeu">','half')+L('Responsável','<input name="resp">','half')+L('Data da saída',`<input name="data" type="date" value="${hoje()}" required>`,'half')+L('Previsão de volta','<input name="prev" type="date">'),
+ async fd=>{let ev=fd.get('ev');if(ev=='__novo'){const n=(fd.get('evn')||'').trim();if(!n)throw new Error('Escreva o nome do evento.');const r=await sb.from('eventos').insert({nome:n}).select().single();if(r.error)throw r.error;ev=r.data.id}
+  const [k,id]=fd.get('item').split(':'),q=+fd.get('q'),row={evento_id:ev,local:fd.get('local'),qtd:q,saiu_em:fd.get('data'),levou:fd.get('levou').trim(),recebeu:fd.get('recebeu').trim(),responsavel:fd.get('resp').trim(),prevista:fd.get('prev')||null};
+  if(k=='p')row.produto_id=id;else row.cv_id=id;
+  const ins=await sb.from('saidas_evento').insert(row).select().single();if(ins.error)throw ins.error;
+  if(k=='p'){const r=await sb.rpc('mover',{p_produto:id,p_local:row.local,p_tipo:'Saída para evento',p_qtd:q,p_motivo:'Evento · levou '+row.levou,p_ref:ins.data.id});if(r.error){await sb.from('saidas_evento').delete().eq('id',ins.data.id);throw r.error}}
+  toast('Saída registrada.');sF='fora';V.saidas()},'Registrar saída');
+ const f=$('#dlgF');f.ev.onchange=()=>$('#lNovoEv').hidden=f.ev.value!='__novo';f.ev.onchange()};
+A.volta=async id=>{const {data:x}=await sb.from('saidas_evento').select('*,produtos(nome),comunicacao_visual(nome)').eq('id',id).single();
+ form('Chegou de volta',`<p class="hint" style="width:100%;margin:0">${x.qtd} × ${esc(x.produtos?.nome||x.comunicacao_visual?.nome)} · saiu ${dt(x.saiu_em)} com ${esc(x.levou)}</p>`+L('Chegou em',`<input name="d" type="date" value="${hoje()}" required>`,'half')+L('Quantidade que voltou',`<input name="q" type="number" min="0" max="${x.qtd}" value="${x.qtd}" required>`,'half')+L('Quem recebeu de volta','<input name="quem" required>')+L('Observação','<input name="obs" placeholder="Ex.: 1 windbanner rasgado">'),
+ async fd=>{const q=+fd.get('q');const u=await sb.from('saidas_evento').update({voltou_em:fd.get('d'),voltou_qtd:q,recebeu_volta:fd.get('quem').trim(),obs:fd.get('obs').trim()||null}).eq('id',id);if(u.error)throw u.error;
+  if(x.produto_id&&q>0){const r=await sb.rpc('mover',{p_produto:x.produto_id,p_local:x.local,p_tipo:'Retorno de evento',p_qtd:q,p_motivo:'Voltou de evento',p_ref:id});if(r.error)throw r.error}
+  toast('Chegada registrada.');V.saidas()})};
+/* ---------- comunicação visual ---------- */
+V.comunicacao=async()=>{const [c,s]=await Promise.all([sb.from('comunicacao_visual').select('*').order('nome'),sb.from('saidas_evento').select('cv_id,qtd').not('cv_id','is',null).is('voltou_em',null)]);if(c.error)throw c.error;const ed=can('comunicacao','editar');
+ const fora=id=>(s.data||[]).filter(x=>x.cv_id==id).reduce((a,x)=>a+x.qtd,0);
+ show(`<h1>Comunicação visual</h1><p class="lead">Infláveis, windbanners, backdrops, tablados e mobiliário.</p>${ed?'<div class="bar"><button class="primary" data-a="novoCV">+ Incluir peça</button></div>':''}
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Peça</th><th class="n">Total</th><th class="n">No evento</th><th class="n">Disponível</th><th>Guardado em</th><th></th></tr></thead>${c.data.map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${x.qtd}</td><td class="n">${fora(x.id)||''}</td><td class="n"><b>${x.qtd-fora(x.id)}</b></td><td>${esc(x.local||'')}</td><td>${ed?`<button class="sm" data-a="ajCV" data-id="${x.id}" data-q="${x.qtd}">Ajustar total</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma peça cadastrada.</td></tr>'}</table></div>`)};
+A.novoCV=()=>form('Incluir peça',L('Nome','<input name="nome" required>')+L('Quantidade','<input name="q" type="number" min="0" value="1">','half')+L('Guardado em','<select name="local">'+opts(LOCAIS,me.local)+'</select>','half'),async fd=>{const r=await sb.from('comunicacao_visual').insert({nome:fd.get('nome').trim(),qtd:+fd.get('q')||0,local:fd.get('local')});if(r.error)throw r.error;V.comunicacao()},'Incluir');
+A.ajCV=(id,d)=>form('Ajustar total',L('Quantidade total',`<input name="q" type="number" min="0" value="${d.q}" required>`),async fd=>{const r=await sb.from('comunicacao_visual').update({qtd:+fd.get('q')}).eq('id',id);if(r.error)throw r.error;V.comunicacao()});
+/* ---------- corretores ---------- */
+V.corretores=async()=>{const [c,b]=await Promise.all([sb.from('corretores').select('*').order('nome'),sb.from('brindes_corretor').select('*,corretores(nome)').order('data',{ascending:false}).limit(100)]);if(c.error)throw c.error;const ed=can('corretores','editar');
+ const usado=(id,t)=>b.data.filter(x=>x.corretor_id==id&&x.tipo==t&&x.data>=new Date().getFullYear()+'-01-01').reduce((a,x)=>a+Number(x.valor),0);
+ show(`<h1>Corretores</h1><p class="lead">Bônus anual por corretor e brindes da Diamond Store por venda de imóvel. Só a Glória e o administrador veem esta tela. Cada brinde lançado dá baixa no estoque como "Brinde de corretor", sem nomes.</p>${ed?'<div class="bar"><button class="primary" data-a="brinde">+ Lançar brinde</button><button data-a="novoC">+ Novo corretor</button></div>':''}
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Corretor</th><th class="n">Bônus do ano</th><th class="n">Usado</th><th class="n">Saldo</th></tr></thead>${c.data.map(x=>{const u=usado(x.id,'Bônus');return `<tr><td>${esc(x.nome)}</td><td class="n">${brl(x.bonus_ano)}</td><td class="n">${brl(u)}</td><td class="n ${x.bonus_ano-u<0?'neg':''}">${brl(x.bonus_ano-u)}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhum corretor.</td></tr>'}</table></div>
+ <h3>Últimos brindes lançados</h3><div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Data</th><th>Corretor</th><th>Cliente</th><th>Conta</th><th>Itens</th><th class="n">Valor</th></tr></thead>${b.data.map(x=>`<tr><td class="n">${dt(x.data)}</td><td>${esc(x.corretores?.nome)}</td><td>${esc(x.cliente)}</td><td><span class="tag ${x.tipo=='Store'?'blue':''}">${esc(x.tipo)}</span></td><td>${esc((x.itens||[]).map(i=>i.q+' '+i.nome).join(', '))}</td><td class="n">${brl(x.valor)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nada lançado.</td></tr>'}</table></div>`)};
+A.novoC=()=>form('Novo corretor',L('Nome','<input name="nome" required>')+L('Bônus do ano (R$)','<input name="b" type="number" value="6000">'),async fd=>{const r=await sb.from('corretores').insert({nome:fd.get('nome').trim(),bonus_ano:+fd.get('b')||0});if(r.error)throw r.error;V.corretores()},'Incluir');
+A.brinde=async()=>{const [P,C]=await Promise.all([loadP(),sb.from('corretores').select('id,nome').order('nome')]);const PV=P.filter(p=>p.valor>0);
+ form('Lançar brinde',L('Corretor','<select name="c">'+opts(C.data.map(c=>[c.id,c.nome]))+'</select>','half')+L('Conta','<select name="t"><option>Bônus</option><option>Store</option></select>','half')+L('Cliente / motivo','<input name="cl" placeholder="Nome do cliente ou Prospecção">')+L('Brinde','<select name="p">'+opts(PV.map(p=>[p.id,p.nome+' · '+brl(p.valor)]))+'</select>','half')+L('Quantidade','<input name="q" type="number" min="1" value="1">','half')+L('Sai de','<select name="local">'+opts(LOCAIS,'Central de Vendas')+'</select>'),
+ async fd=>{const p=PV.find(x=>x.id==fd.get('p')),q=+fd.get('q');if(!p)throw new Error('Escolha um brinde (cadastre o valor do brinde no estoque).');
+  const r=await sb.rpc('mover',{p_produto:p.id,p_local:fd.get('local'),p_tipo:'Brinde de corretor',p_qtd:q,p_motivo:null});if(r.error)throw r.error;
+  const i=await sb.from('brindes_corretor').insert({corretor_id:fd.get('c'),cliente:fd.get('cl').trim(),tipo:fd.get('t'),valor:p.valor*q,itens:[{nome:p.nome,q,v:p.valor}]});if(i.error)throw i.error;toast('Brinde lançado e baixa feita no estoque.');V.corretores()},'Lançar')};
+/* ---------- eventos ---------- */
+V.eventos=async()=>{const {data,error}=await sb.from('eventos').select('*').order('inicio',{ascending:false});if(error)throw error;const ed=can('eventos','editar');
+ show(`<h1>Eventos</h1><p class="lead">Dados de cada evento. O que saiu do estoque para eles aparece em Saídas para eventos.</p>${ed?'<div class="bar"><button class="primary" data-a="novoE">+ Novo evento</button></div>':''}
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Evento</th><th>Proponente</th><th>Datas</th><th>Local</th><th>Montagem</th></tr></thead>${data.map(e=>`<tr><td>${esc(e.nome)}</td><td>${esc(e.proponente)}</td><td>${dt(e.inicio)}${e.fim?' a '+dt(e.fim):''}</td><td>${esc(e.local)}</td><td>${esc(e.montagem)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum evento.</td></tr>'}</table></div>`)};
+A.novoE=()=>form('Novo evento',L('Nome','<input name="n" required>')+L('Proponente','<input name="p">','half')+L('Local','<input name="l">','half')+L('Início','<input name="i" type="date">','half')+L('Fim','<input name="f" type="date">','half')+L('Montagem','<input name="m" placeholder="Ex.: 26/10 a 11/11, 8h às 22h">'),async fd=>{const r=await sb.from('eventos').insert({nome:fd.get('n').trim(),proponente:fd.get('p'),local:fd.get('l'),inicio:fd.get('i')||null,fim:fd.get('f')||null,montagem:fd.get('m')});if(r.error)throw r.error;V.eventos()},'Incluir');
+/* ---------- usuários ---------- */
+const gerar=()=>'Dm-'+Math.random().toString(36).slice(2,9);
+V.usuarios=async()=>{const {data,error}=await sb.from('profiles').select('*').order('nome');if(error)throw error;
+ show(`<h1>Usuários e permissões</h1><p class="lead">Ninguém consegue ver a senha de ninguém. Para quem esqueceu, use Nova senha: o sistema gera uma provisória e a pessoa troca no próximo acesso.</p>
+ <div class="bar"><button class="primary" data-a="novoU">+ Novo usuário</button></div>
+ <div class="box scroll" style="padding:0"><table class="stack"><thead><tr><th>Pessoa</th><th>Perfil</th><th>Local</th><th>Situação</th><th>Último acesso</th><th></th></tr></thead>${data.map(u=>`<tr><td><b style="font-weight:600">${esc(u.nome)}</b><div class="small">${esc(u.login)}</div></td><td>${esc(PN[u.perfil])}</td><td>${esc(u.local||'')}</td><td>${u.ativo?(u.must_change?'<span class="tag blue">Vai trocar a senha</span>':'<span class="tag green">Ativo</span>'):'<span class="tag red">Bloqueado</span>'}</td><td>${fmt(u.ultimo_acesso)}</td><td style="white-space:nowrap"><button class="sm" data-a="edU" data-id="${u.id}">Permissões</button> <button class="sm" data-a="senha" data-id="${u.id}" data-n="${esc(u.nome)}">Nova senha</button> ${u.id==me.id?'':`<button class="sm ${u.ativo?'danger':''}" data-a="blq" data-id="${u.id}" data-v="${u.ativo?0:1}">${u.ativo?'Bloquear':'Ativar'}</button>`}</td></tr>`).join('')}</table></div>`)};
+A.novoU=()=>{const s=gerar();form('Novo usuário',L('Nome','<input name="n" required>','half')+L('Usuário (login)','<input name="l" required autocapitalize="none" placeholder="nome.sobrenome">','half')+L('Perfil','<select name="p">'+opts(PERFIS,'estoque')+'</select>','half')+L('Local principal','<select name="loc">'+opts(LOCAIS)+'</select>','half')+L('Senha provisória',`<input name="s" value="${s}" required minlength="6">`)+'<p class="small" style="width:100%;margin:0">A pessoa troca esta senha no primeiro acesso. Depois de criar, ajuste as telas dela em Permissões, se precisar.</p>',
+ async fd=>{const r=await sb.rpc('admin_criar_usuario',{p_login:fd.get('l'),p_nome:fd.get('n'),p_perfil:fd.get('p'),p_local:fd.get('loc'),p_senha:fd.get('s')});if(r.error)throw r.error;toast('Usuário criado. Passe a senha provisória para a pessoa.');V.usuarios()},'Criar usuário')};
+A.senha=(id,d)=>{const s=gerar();form('Nova senha para '+d.n,L('Senha provisória',`<input name="s" value="${s}" required minlength="6">`)+'<p class="small" style="width:100%;margin:0">Passe para a pessoa. Ela vai criar uma senha própria ao entrar. Esta senha não aparece de novo.</p>',async fd=>{const r=await sb.rpc('admin_definir_senha',{p_user:id,p_senha:fd.get('s')});if(r.error)throw r.error;toast('Senha nova definida.');V.usuarios()},'Definir senha')};
+A.blq=async(id,d)=>{const r=await sb.rpc('admin_ativar',{p_user:id,p_ativo:d.v=='1'});if(r.error)return fail(r.error);toast(d.v=='1'?'Pessoa ativada.':'Pessoa bloqueada.');V.usuarios()};
+A.edU=async id=>{const [u,pp,up]=await Promise.all([sb.from('profiles').select('*').eq('id',id).single(),sb.from('perfil_perms').select('*'),sb.from('user_perms').select('*').eq('user_id',id)]);const x=u.data;
+ const base=p=>Object.fromEntries(pp.data.filter(r=>r.perfil==p).map(r=>[r.tela,r.nivel])),ex=Object.fromEntries(up.data.map(r=>[r.tela,r.nivel]));
+ const tabela=p=>{const b=base(p);return '<table class="perm"><thead><tr><th>Tela</th><th>Acesso</th></tr></thead>'+TELAS.map(([k,n])=>{const v=ex[k]??b[k];return `<tr class="${v!=b[k]?'dif':''}"><td>${esc(n)}</td><td><select data-t="${k}">${opts(NIV,v)}</select></td></tr>`}).join('')+'</table>'};
+ form('Permissões de '+x.nome,L('Perfil','<select name="p">'+opts(PERFIS,x.perfil)+'</select>','half')+L('Local principal','<select name="loc">'+opts(LOCAIS,x.local)+'</select>','half')+'<p class="small" style="width:100%;margin:0">Em amarelo, o que está diferente do perfil.</p><div class="scroll" style="width:100%" id="pt">'+tabela(x.perfil)+'</div>',
+ async (fd,f)=>{const p=fd.get('p'),b=base(p);const dif=[...f.querySelectorAll('[data-t]')].filter(s=>s.value!=b[s.dataset.t]);
+  let r=await sb.from('profiles').update({perfil:p,local:fd.get('loc')}).eq('id',id);if(r.error)throw r.error;
+  r=await sb.from('user_perms').delete().eq('user_id',id);if(r.error)throw r.error;
+  if(dif.length){r=await sb.from('user_perms').insert(dif.map(s=>({user_id:id,tela:s.dataset.t,nivel:s.value})));if(r.error)throw r.error}
+  toast('Permissões salvas.');V.usuarios()});
+ const f=$('#dlgF');Object.keys(ex).length&&0;f.p.onchange=()=>{Object.keys(ex).forEach(k=>delete ex[k]);$('#pt').innerHTML=tabela(f.p.value)};
+ $('#pt').onchange=e=>{const s=e.target.closest('select');if(s)s.closest('tr').classList.toggle('dif',s.value!=base(f.p.value)[s.dataset.t])}};
+/* ---------- auditoria ---------- */
+let aT='acoes';
+V.auditoria=async()=>{const [a,c]=await Promise.all([sb.from('audit_acoes').select('*').order('quando',{ascending:false}).limit(300),sb.from('audit_acessos').select('*').order('quando',{ascending:false}).limit(300)]);if(a.error)throw a.error;
+ const js=j=>j?esc(JSON.stringify(j,(k,v)=>['id','user_id','criado_em','criado_por'].includes(k)?undefined:v)).slice(0,140):'';
+ show(`<h1>Auditoria</h1><p class="lead">Ninguém consegue apagar ou editar este registro, nem o administrador.</p>
+ <div class="sub"><button class="${aT=='acoes'?'on':''}" data-a="aba" data-id="acoes">Ações</button><button class="${aT=='acessos'?'on':''}" data-a="aba" data-id="acessos">Acessos</button></div>
+ <div class="box scroll" style="padding:0">${aT=='acoes'?`<table class="stack"><thead><tr><th>Quando</th><th>Quem</th><th>Tabela</th><th>Ação</th><th>Antes</th><th>Depois</th></tr></thead>${a.data.map(x=>`<tr><td class="n">${fmt(x.quando)}</td><td>${esc(x.login)}</td><td>${esc(x.tabela)}</td><td><span class="tag ${tag(x.acao)}">${esc(x.acao)}</span></td><td class="small">${js(x.antes)}</td><td class="small">${js(x.depois)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nada ainda.</td></tr>'}</table>`:`<table class="stack"><thead><tr><th>Quando</th><th>Usuário</th><th>Resultado</th><th>Aparelho</th></tr></thead>${c.data.map(x=>`<tr><td class="n">${fmt(x.quando)}</td><td>${esc(x.login)}</td><td><span class="tag ${x.resultado=='ok'?'green':x.resultado=='saiu'?'':/bloq/.test(x.resultado)?'red':'yellow'}">${esc(x.resultado=='ok'?'Entrou':x.resultado)}</span></td><td>${esc(x.aparelho||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nada ainda.</td></tr>'}</table>`}</div>`)};
+A.aba=id=>{aT=id;V.auditoria()};
+V.sistema=async()=>show(`<h1>Sistema</h1><p class="lead">Banco no Supabase (plano grátis), site hospedado grátis. Cópia diária para planilha e checagem anti-pausa: em configuração.</p><div class="box"><p>Versão 1 · projeto na região de São Paulo.</p></div>`);
+/* ---------- início ---------- */
+(async()=>{const {data}=await sb.auth.getSession();if(data.session){if(await carregaPerfil())entrar()}else showLogin()})();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
