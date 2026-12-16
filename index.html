@@ -151,8 +151,8 @@ const MODS=[['Estoque',['painel','estoque','movimentacoes','saidas','comunicacao
 const V={};
 async function route(){if(!me)return;let v=location.hash.slice(1);if(!TN[v]||!can(v))v='painel';
  const mod=MODS.find(m=>m[1].includes(v));
- $('#mods').innerHTML=MODS.filter(m=>m[1].some(can)).map(m=>`<a href="#${m[1].find(can)}" class="${m==mod?'on':''}">${m[0]}</a>`).join('');
- $('#nav').innerHTML=mod[1].filter(can).map(t=>`<a href="#${t}" class="${t==v?'on':''}">${TN[t]}${can(t,'editar')?'':'<span class="ro">só ver</span>'}</a>`).join('');
+ $('#mods').innerHTML=MODS.filter(m=>m[1].some(t=>can(t))).map(m=>`<a href="#${m[1].find(t=>can(t))}" class="${m==mod?'on':''}">${m[0]}</a>`).join('');
+ $('#nav').innerHTML=mod[1].filter(t=>can(t)).map(t=>`<a href="#${t}" class="${t==v?'on':''}">${TN[t]}${can(t,'editar')?'':'<span class="ro">só ver</span>'}</a>`).join('');
  $('#view').innerHTML='<p class="empty">Carregando…</p>';
  try{await V[v]()}catch(x){$('#view').innerHTML='<p class="empty">Não consegui carregar. '+esc(x.message||x)+'</p>'}}
 addEventListener('hashchange',route);
